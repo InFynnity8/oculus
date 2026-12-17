@@ -131,7 +131,9 @@ test.describe('Oculus', () => {
   test('appearance can be switched and persists', async ({ page }) => {
     await onboard(page);
     await page.goto('/profile');
-    const bg = () => page.evaluate(() => getComputedStyle(document.querySelector('[data-testid="profile-root"]')!).backgroundColor);
+    const root = tid(page, 'profile-root');
+    await expect(root).toBeVisible();
+    const bg = () => root.evaluate((el) => getComputedStyle(el).backgroundColor);
     await tid(page, 'theme-dark').click();
     await expect.poll(bg).toBe('rgb(11, 13, 23)');
     await page.reload();
