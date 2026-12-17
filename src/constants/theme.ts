@@ -1,47 +1,84 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
-
 import '@/global.css';
 
 import { Platform } from 'react-native';
 
+/**
+ * Oculus design tokens.
+ *
+ * The palette is built around "ink & ivory": score paper is always ivory with
+ * black engraving (like a real printed edition), while the chrome around it
+ * adapts to light/dark mode. Violet is the brand/action color, gold is reward.
+ */
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    background: '#F6F4EF',
+    surface: '#FFFFFF',
+    surfaceAlt: '#EEEBE3',
+    border: '#E2DED3',
+    text: '#14162B',
+    textSecondary: '#5E6378',
+    textTertiary: '#8D91A3',
+    primary: '#5B3DF5',
+    primarySoft: '#ECE8FF',
+    onPrimary: '#FFFFFF',
+    gold: '#C98A0B',
+    goldSoft: '#FDF1D6',
+    success: '#159E63',
+    successSoft: '#DDF6EA',
+    danger: '#E0384B',
+    dangerSoft: '#FDE3E6',
+    info: '#1F83D6',
+    infoSoft: '#DDEEFD',
+    flame: '#F2711C',
+    tabBar: '#FFFFFF',
+    shadow: 'rgba(20, 22, 43, 0.08)',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    background: '#0B0D17',
+    surface: '#151826',
+    surfaceAlt: '#1E2235',
+    border: '#272B40',
+    text: '#F4F1EA',
+    textSecondary: '#A3A8BC',
+    textTertiary: '#6E7389',
+    primary: '#8B6CFF',
+    primarySoft: '#251E4A',
+    onPrimary: '#FFFFFF',
+    gold: '#F5B841',
+    goldSoft: '#3A2C10',
+    success: '#2FD08A',
+    successSoft: '#0F3325',
+    danger: '#FF5C6C',
+    dangerSoft: '#3D1419',
+    info: '#4FB3FF',
+    infoSoft: '#0F2A42',
+    flame: '#FF8A3D',
+    tabBar: '#11131F',
+    shadow: 'rgba(0, 0, 0, 0.4)',
   },
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export type ThemeColors = { [K in keyof typeof Colors.light]: string };
+export type ThemeColor = keyof ThemeColors;
+
+/** Engraving colors: always ink on paper, independent of color scheme. */
+export const Paper = {
+  background: '#FFFDF7',
+  ink: '#16161D',
+  staff: '#3A3A44',
+  faint: '#B9B5A8',
+  active: '#5B3DF5',
+  correct: '#159E63',
+  wrong: '#E0384B',
+  ghost: '#9A97A8',
+} as const;
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
   },
   web: {
     sans: 'var(--font-display)',
@@ -49,17 +86,36 @@ export const Fonts = Platform.select({
     rounded: 'var(--font-rounded)',
     mono: 'var(--font-mono)',
   },
+  default: {
+    sans: 'normal',
+    serif: 'serif',
+    rounded: 'normal',
+    mono: 'monospace',
+  },
 });
+
+/** Bravura is a SMuFL music font (SIL OFL) used for all engraving glyphs. */
+export const MusicFont = 'Bravura';
 
 export const Spacing = {
   half: 2,
   one: 4,
   two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
+  three: 12,
+  four: 16,
+  five: 20,
+  six: 24,
+  eight: 32,
+  ten: 40,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const Radius = {
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 22,
+  pill: 999,
+} as const;
+
+export const BottomTabInset = Platform.select({ ios: 50, android: 80, web: 84 }) ?? 0;
+export const MaxContentWidth = 720;
