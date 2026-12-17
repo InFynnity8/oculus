@@ -249,7 +249,7 @@ function IconButton({ icon, label, onPress, disabled }: { icon: 'undo' | 'play' 
 
 const styles = StyleSheet.create({
   scroll: { padding: Spacing.five, gap: Spacing.four, paddingBottom: BottomTabInset + 60, maxWidth: MaxContentWidth, width: '100%', alignSelf: 'center' },
-  title: { borderWidth: 1, borderRadius: Radius.md, paddingHorizontal: 14, paddingVertical: 12, fontSize: 17, fontWeight: '600' },
+  title: { borderWidth: 1, borderRadius: Radius.md, paddingHorizontal: 14, paddingVertical: 12, fontSize: 17, fontFamily: 'Jakarta-SemiBold' },
   paperFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 },
   iconBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: '#E4EEFB', alignItems: 'center', justifyContent: 'center' },
   palette: { flexDirection: 'row', gap: Spacing.two, justifyContent: 'center' },

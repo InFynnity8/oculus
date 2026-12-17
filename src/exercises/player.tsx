@@ -437,6 +437,6 @@ const styles = StyleSheet.create({
   choiceGrid: { flexBasis: '47%', flexGrow: 1, minHeight: 60, paddingHorizontal: 10 },
   playRow: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', marginTop: 4 },
   pad: { height: 150, borderRadius: Radius.xl, alignItems: 'center', justifyContent: 'center', gap: 6 },
-  padText: { color: '#fff', fontWeight: '900', fontSize: 18, letterSpacing: 3 },
-  padCount: { color: '#fff', fontWeight: '900', fontSize: 56 },
+  padText: { color: '#fff', fontFamily: 'Jakarta-ExtraBold', fontSize: 18, letterSpacing: 3 },
+  padCount: { color: '#fff', fontFamily: 'Jakarta-ExtraBold', fontSize: 56 },
 });

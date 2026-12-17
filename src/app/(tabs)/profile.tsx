@@ -229,10 +229,7 @@ function WeekChart() {
       </View>
       <View style={{ height: H + 22 }}>
         {/* goal reference line */}
-        <View style={[styles.goalLine, { bottom: 22 + (goal / max) * H, borderColor: t.border }]} />
-        <AppText variant="caption" color="textTertiary" style={[styles.goalLabel, { bottom: 24 + (goal / max) * H }]}>
-          goal
-        </AppText>
+        <View style={[styles.goalLine, { bottom: 22 + (goal / max) * (H - 18), borderColor: t.border }]} />
         <View style={styles.bars}>
           {days.map((d, i) => {
             const today = i === 6;
@@ -263,6 +260,9 @@ function WeekChart() {
             );
           })}
         </View>
+        <AppText variant="caption" color="textTertiary" style={[styles.goalLabel, { bottom: 24 + (goal / max) * (H - 18), backgroundColor: t.surface }]}>
+          goal {goal}
+        </AppText>
       </View>
     </Card>
   );
@@ -392,7 +392,7 @@ const styles = StyleSheet.create({
   bars: { position: 'absolute', left: 0, right: 0, bottom: 0, top: 0, flexDirection: 'row' },
   barCol: { flex: 1, alignItems: 'center' },
   goalLine: { position: 'absolute', left: 0, right: 0, borderTopWidth: 1, borderStyle: 'dashed' },
-  goalLabel: { position: 'absolute', right: 0, fontSize: 10 },
+  goalLabel: { position: 'absolute', left: 0, fontSize: 10, paddingRight: 4 },
   heat: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   cell: { width: 46, height: 34, borderRadius: Radius.sm, alignItems: 'center', justifyContent: 'center' },
   achievements: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.three, justifyContent: 'space-between' },

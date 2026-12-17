@@ -87,26 +87,41 @@ export const Paper = {
   ghost: '#9A97A8',
 } as const;
 
-export const Fonts = Platform.select({
-  ios: {
-    sans: 'system-ui',
-    serif: 'ui-serif',
-    rounded: 'ui-rounded',
-    mono: 'ui-monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-});
+/**
+ * Bundled typefaces (SIL OFL). Each weight is its own family because Android
+ * cannot synthesise weights for custom fonts.
+ * - Fraunces: editorial serif for display titles.
+ * - Plus Jakarta Sans: UI and body text.
+ */
+export const FontFiles = {
+  'Fraunces-SemiBold': require('@expo-google-fonts/fraunces/600SemiBold/Fraunces_600SemiBold.ttf'),
+  'Fraunces-Bold': require('@expo-google-fonts/fraunces/700Bold/Fraunces_700Bold.ttf'),
+  'Jakarta-Regular': require('@expo-google-fonts/plus-jakarta-sans/400Regular/PlusJakartaSans_400Regular.ttf'),
+  'Jakarta-Medium': require('@expo-google-fonts/plus-jakarta-sans/500Medium/PlusJakartaSans_500Medium.ttf'),
+  'Jakarta-SemiBold': require('@expo-google-fonts/plus-jakarta-sans/600SemiBold/PlusJakartaSans_600SemiBold.ttf'),
+  'Jakarta-Bold': require('@expo-google-fonts/plus-jakarta-sans/700Bold/PlusJakartaSans_700Bold.ttf'),
+  'Jakarta-ExtraBold': require('@expo-google-fonts/plus-jakarta-sans/800ExtraBold/PlusJakartaSans_800ExtraBold.ttf'),
+} as const;
+
+export const Fonts = {
+  sans: 'Jakarta-Regular',
+  serif: 'Fraunces-SemiBold',
+  mono: Platform.select({ ios: 'ui-monospace', default: 'monospace' }),
+} as const;
+
+type Weight = string | number | undefined;
+
+/** The Jakarta family for a weight (or Fraunces when `serif`). */
+export function fontFor(weight: Weight, serif = false): string {
+  const n = Number(weight);
+  const w = weight === 'bold' || weight === 'heavy' ? 700 : Number.isFinite(n) && n > 0 ? n : 400;
+  if (serif) return w >= 700 ? 'Fraunces-Bold' : 'Fraunces-SemiBold';
+  if (w >= 800) return 'Jakarta-ExtraBold';
+  if (w >= 700) return 'Jakarta-Bold';
+  if (w >= 600) return 'Jakarta-SemiBold';
+  if (w >= 500) return 'Jakarta-Medium';
+  return 'Jakarta-Regular';
+}
 
 /** Bravura is a SMuFL music font (SIL OFL) used for all engraving glyphs. */
 export const MusicFont = 'Bravura';

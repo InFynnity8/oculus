@@ -149,6 +149,6 @@ const styles = StyleSheet.create({
     zIndex: 2,
     elevation: 2,
   },
-  label: { fontSize: 11, fontWeight: '600', color: '#8A879A' },
-  labelC: { color: '#1F6FD1', fontWeight: '800' },
+  label: { fontSize: 11, fontFamily: 'Jakarta-SemiBold', color: '#8A879A' },
+  labelC: { color: '#1F6FD1', fontFamily: 'Jakarta-ExtraBold' },
 });

@@ -1,8 +1,10 @@
 {
   "name": "oculus",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/fraunces": "^0.4.3",
+    "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
     "@expo/ui": "~58.2.0",
     "expo": "~58.1.4",
     "expo-asset": "~58.0.21",

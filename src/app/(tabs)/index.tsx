@@ -11,7 +11,7 @@ import { AppText } from '@/components/ui/text';
 import { BottomTabInset, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { COURSE, isLessonUnlocked, nextLesson, unitProgress } from '@/curriculum/course';
 import type { Unit } from '@/curriculum/types';
-import { useTheme } from '@/hooks/use-theme';
+import { useTheme, useUnitColor } from '@/hooks/use-theme';
 import { liveStreak, type ProgressState, todayXp, useProgress } from '@/store/progress';
 
 function greeting() {
@@ -29,6 +29,7 @@ export default function LearnScreen() {
   const goal = useProgress((s) => s.settings.dailyGoal);
   const next = nextLesson(lessons, experience);
   const goalMet = today >= goal;
+  const unitColor = useUnitColor();
   const [scrolled, setScrolled] = useState(false);
 
   return (
@@ -67,7 +68,7 @@ export default function LearnScreen() {
         </Card>
 
         <Animated.View entering={FadeInDown.duration(400)}>
-          <GradientCard colors={[next.unit.color, shade(next.unit.color)]}>
+          <GradientCard colors={[unitColor(next.unit), shade(unitColor(next.unit))]}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.two, marginBottom: Spacing.two }}>
               <View style={styles.gradeChip}>
                 <AppText variant="overline" tint="#fff">
@@ -100,13 +101,14 @@ function UnitSection({ unit, index, lessons, experience, nextId }: { unit: Unit;
   const t = useTheme();
   const prog = unitProgress(unit, lessons);
   const unitOpen = isLessonUnlocked(unit.lessons[0].id, lessons, experience);
+  const base = useUnitColor()(unit);
   return (
     <View style={{ gap: Spacing.five, marginTop: Spacing.four }} testID={`unit-${unit.id}`}>
       <Card style={[styles.unitCard, !unitOpen && { opacity: 0.6 }]}>
-        <IconBadge icon={unit.icon} color="#fff" bg={unit.color} size={48} />
+        <IconBadge icon={unit.icon} color="#fff" bg={base} size={48} />
         <View style={{ flex: 1, gap: 4 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.two }}>
-            <AppText variant="overline" tint={unit.color === '#14162B' ? t.textSecondary : unit.color}>
+            <AppText variant="overline" tint={unit.color === '#14162B' ? t.textSecondary : base}>
               Unit {index + 1} · {unit.grade}
             </AppText>
           </View>
@@ -115,7 +117,7 @@ function UnitSection({ unit, index, lessons, experience, nextId }: { unit: Unit;
             {unit.description}
           </AppText>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.two, marginTop: 6 }}>
-            <ProgressBar value={prog} color={unit.color === '#14162B' ? t.text : unit.color} style={{ flex: 1 }} height={6} />
+            <ProgressBar value={prog} color={unit.color === '#14162B' ? t.text : base} style={{ flex: 1 }} height={6} />
             <AppText variant="caption" color="textSecondary">
               {Math.round(prog * unit.lessons.length)}/{unit.lessons.length}
             </AppText>
@@ -128,7 +130,7 @@ function UnitSection({ unit, index, lessons, experience, nextId }: { unit: Unit;
           const unlocked = isLessonUnlocked(lesson.id, lessons, experience);
           const current = lesson.id === nextId;
           const offset = Math.sin(i * 1.1 + index) * 72;
-          const color = unit.color === '#14162B' ? t.text : unit.color;
+          const color = unit.color === '#14162B' ? t.text : base;
           return (
             <View key={lesson.id} style={{ transform: [{ translateX: offset }], alignItems: 'center', width: 150 }}>
               <Pressable

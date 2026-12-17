@@ -7,6 +7,7 @@ import { Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { preloadRange } from '@/audio';
+import { FontFiles } from '@/constants/theme';
 import { useIsDark, useTheme } from '@/hooks/use-theme';
 import { syncReminder } from '@/notifications/reminders';
 import { getProgress, todayXp, useProgress } from '@/store/progress';
@@ -25,7 +26,7 @@ export default function RootLayout() {
     syncReminder(getProgress()).catch(() => {});
   }, [reminderKey]);
 
-  const [loaded, error] = useFonts({ Bravura: require('@/assets/fonts/Bravura.otf') });
+  const [loaded, error] = useFonts({ Bravura: require('@/assets/fonts/Bravura.otf'), ...FontFiles });
 
   useEffect(() => {
     if (loaded || error) {

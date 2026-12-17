@@ -134,6 +134,6 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
     backgroundColor: '#E4EEFB',
   },
-  playLabel: { color: Paper.active, fontWeight: '700', fontSize: 13 },
+  playLabel: { color: Paper.active, fontFamily: 'Jakarta-Bold', fontSize: 13 },
   glyphBox: { height: 130, alignItems: 'center', justifyContent: 'center' },
 });

@@ -11,7 +11,7 @@ export function RichText({ text, ...props }: { text: string } & AppTextProps) {
         <AppText key={i} {...props} style={[{ marginBottom: i < paragraphs.length - 1 ? 12 : 0 }, props.style]}>
           {para.split(/(\*\*[^*]+\*\*)/g).map((chunk, j) =>
             chunk.startsWith('**') && chunk.endsWith('**') ? (
-              <Text key={j} style={{ fontWeight: '700' }}>
+              <Text key={j} style={{ fontFamily: 'Jakarta-Bold' }}>
                 {chunk.slice(2, -2)}
               </Text>
             ) : (

@@ -49,7 +49,7 @@ The order of topics follows graded music-school syllabi (ABRSM- and RCM-style). 
 
 - **Expo SDK 58** · React Native 0.88 · React 19 · TypeScript, with the React Compiler enabled
 - **Expo Router** with native tabs
-- **react-native-svg** for score engraving, with the Bravura font loaded through `expo-font`
+- **react-native-svg** for score engraving, with the Bravura font loaded through `expo-font`, alongside the Fraunces and Plus Jakarta Sans typefaces
 - **expo-audio** with WAV files synthesized in the app; Web Audio on the web
 - **expo-sqlite** key-value store for offline progress
 - **expo-notifications** for local practice reminders
@@ -108,4 +108,5 @@ src/
 ## Credits
 
 - Music font: [Bravura](https://github.com/steinbergmedia/bravura) by Steinberg Media Technologies, under the SIL Open Font License 1.1 (see `assets/fonts/Bravura-OFL.txt`).
+- Typefaces: [Fraunces](https://fonts.google.com/specimen/Fraunces) (titles) and [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) (interface), both under the SIL Open Font License 1.1, bundled via `@expo-google-fonts`.
 - All repertoire is in the public domain.
