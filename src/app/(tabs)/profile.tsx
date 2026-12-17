@@ -100,7 +100,7 @@ export default function ProfileScreen() {
             return (
               <View key={a.id} style={[styles.achievement, { opacity: got ? 1 : 0.45 }]} accessibilityLabel={`${a.title}${got ? ', unlocked' : ', locked'}`}>
                 <IconBadge icon={got ? (a.icon as IconName) : 'lock'} color={got ? t.gold : t.textTertiary} bg={got ? t.goldSoft : t.surfaceAlt} size={52} />
-                <AppText variant="caption" align="center" style={{ fontWeight: '700' }} numberOfLines={2}>
+                <AppText variant="caption" align="center" style={{ fontWeight: '700', fontSize: 12, lineHeight: 16 }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75} textBreakStrategy="simple">
                   {a.title}
                 </AppText>
               </View>
