@@ -25,7 +25,8 @@ The order of topics follows graded music-school syllabi (ABRSM- and RCM-style). 
 - **Composer**: write your own melodies in any key and time signature, play them back and save them to a library.
 - **Progress**: a weekly XP chart, a mastery map for each note, and accuracy and practice-time stats.
 - **Built-in piano sound**: synthesized in the app, so it works offline with no sample downloads.
-- **Personalised**: light, dark or system theme; letter names or solfège; US or UK terms (quarter note or crotchet); a daily goal; sound and haptics on or off.
+- **Daily reminders**: an optional practice notification at a time you choose. It mentions your streak and stays quiet once you've met the day's goal. It works offline, with no account needed.
+- **Personalised**: light, dark or system theme; emerald, ocean, violet or rose accent; letter names or solfège; US or UK terms (quarter note or crotchet); a daily goal; sound and haptics on or off.
 
 ## Curriculum
 
@@ -51,7 +52,12 @@ The order of topics follows graded music-school syllabi (ABRSM- and RCM-style). 
 - **react-native-svg** for score engraving, with the Bravura font loaded through `expo-font`
 - **expo-audio** with WAV files synthesized in the app; Web Audio on the web
 - **expo-sqlite** key-value store for offline progress
+- **expo-notifications** for local practice reminders
 - **Reanimated**, **expo-haptics**, **expo-linear-gradient**, **expo-symbols**
+
+## Download
+
+Get the latest Android APK from the [Releases](https://github.com/InFynnity8/oculus/releases) page. Open it on your phone and allow installing from your browser or file manager if Android asks.
 
 ## Getting started
 

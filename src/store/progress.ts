@@ -142,12 +142,18 @@ let state: ProgressState = load();
 setSoundEnabled(state.settings.sound);
 applyTheme(state.settings.theme);
 const listeners = new Set<() => void>();
-let saveTimer: ReturnType<typeof setTimeout> | null = null;
+let savePending = false;
 
 function emit() {
   listeners.forEach((l) => l());
-  if (saveTimer) clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => writeItem(KEY, JSON.stringify(state)), 250);
+  // Persist right away (batched per tick), so nothing is lost if the app is
+  // closed or the page reloads straight after a change.
+  if (savePending) return;
+  savePending = true;
+  queueMicrotask(() => {
+    savePending = false;
+    writeItem(KEY, JSON.stringify(state));
+  });
 }
 
 function update(fn: (s: ProgressState) => ProgressState) {
