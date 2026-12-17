@@ -67,7 +67,7 @@ export const TRAINERS: TrainerDef[] = [
     title: 'Note Reading',
     subtitle: 'Name notes at speed on any clef',
     icon: 'eye',
-    color: '#5B3DF5',
+    color: '#0E8A5C',
     modes: ['sprint', 'set'],
     setSize: 25,
     options: [

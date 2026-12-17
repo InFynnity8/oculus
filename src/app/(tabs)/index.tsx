@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -28,10 +29,12 @@ export default function LearnScreen() {
   const goal = useProgress((s) => s.settings.dailyGoal);
   const next = nextLesson(lessons, experience);
   const goalMet = today >= goal;
+  const [scrolled, setScrolled] = useState(false);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.background }} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.scroll} testID="learn-screen">
+      {/* Sticky header: stays pinned while the course scrolls beneath it. */}
+      <View style={[styles.headerBar, { backgroundColor: t.background, borderBottomColor: scrolled ? t.border : 'transparent' }]}>
         <View style={styles.header}>
           <View style={{ flex: 1 }}>
             <AppText variant="caption" color="textSecondary">
@@ -42,7 +45,15 @@ export default function LearnScreen() {
           <Chip icon="flame" label={`${streak}`} color={streak > 0 ? t.flame : t.textTertiary} bg={streak > 0 ? t.goldSoft : t.surfaceAlt} testID="streak-chip" />
           <Chip icon="bolt" label={`${xp}`} color={t.primary} bg={t.primarySoft} testID="xp-chip" />
         </View>
-
+      </View>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        testID="learn-screen"
+        scrollEventThrottle={32}
+        onScroll={(e) => {
+          const s = e.nativeEvent.contentOffset.y > 4;
+          if (s !== scrolled) setScrolled(s);
+        }}>
         <Card style={styles.goal}>
           <Ring value={today / goal} size={64} stroke={7} color={goalMet ? t.success : t.gold}>
             <Icon name={goalMet ? 'check' : 'target'} size={24} color={goalMet ? t.success : t.gold} />
@@ -171,8 +182,9 @@ function shade(hex: string): string {
 }
 
 const styles = StyleSheet.create({
-  scroll: { padding: Spacing.five, gap: Spacing.four, paddingBottom: BottomTabInset + 60, maxWidth: MaxContentWidth, width: '100%', alignSelf: 'center' },
-  header: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
+  scroll: { padding: Spacing.five, paddingTop: Spacing.three, gap: Spacing.four, paddingBottom: BottomTabInset + 60, maxWidth: MaxContentWidth, width: '100%', alignSelf: 'center' },
+  headerBar: { borderBottomWidth: StyleSheet.hairlineWidth, zIndex: 1 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, paddingHorizontal: Spacing.five, paddingTop: Spacing.three, paddingBottom: Spacing.three, maxWidth: MaxContentWidth, width: '100%', alignSelf: 'center' },
   goal: { flexDirection: 'row', alignItems: 'center', gap: Spacing.four },
   gradeChip: { backgroundColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 8, paddingVertical: 3, borderRadius: Radius.pill },
   unitCard: { flexDirection: 'row', gap: Spacing.four, alignItems: 'flex-start' },

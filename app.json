@@ -14,7 +14,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#5B3DF5",
+        "backgroundColor": "#0E8A5C",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -32,25 +32,33 @@
       "output": "single",
       "favicon": "./assets/images/favicon.png",
       "name": "Oculus",
-      "themeColor": "#5B3DF5"
+      "themeColor": "#0E8A5C"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F6F4EF",
+          "backgroundColor": "#F5F4EF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 160,
           "dark": {
-            "backgroundColor": "#0B0D17",
+            "backgroundColor": "#0D1110",
             "image": "./assets/images/splash-icon.png"
           }
         }
       ],
       "expo-audio",
       "expo-sqlite",
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/android-icon-monochrome.png",
+          "color": "#0E8A5C",
+          "defaultChannel": "practice-reminders"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

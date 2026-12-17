@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { stopAll } from '@/audio';
 import { formatDuration, ResultsView } from '@/components/results-view';
 import { RichText } from '@/components/rich-text';
-import { FeedbackSheet, SessionHeader } from '@/components/session-chrome';
+import { FeedbackSheet, SessionHeader, SheetSpacer } from '@/components/session-chrome';
 import { Button } from '@/components/ui/primitives';
 import { AppText } from '@/components/ui/text';
 import { VisualView } from '@/components/visual';
@@ -151,7 +151,7 @@ export default function LessonScreen() {
               </>
             )}
           </Animated.View>
-          <View style={{ height: result ? 260 : 0 }} />
+          <SheetSpacer open={!!result} />
         </ScrollView>
         {card.kind === 'teach' && (
           <View style={styles.footer}>

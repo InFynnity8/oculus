@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, SlideInDown, ZoomIn } from 'react-native-reanimated';
+import { useEffect } from 'react';
+import Animated, { Easing, FadeInDown, SlideInDown, useAnimatedStyle, useSharedValue, withTiming, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { RichText } from '@/components/rich-text';
@@ -100,3 +101,17 @@ const styles = StyleSheet.create({
   sheetTitle: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   toast: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, padding: Spacing.four, borderRadius: Radius.lg, borderWidth: 1 },
 });
+
+/**
+ * Reserves room under the question for the feedback sheet. It grows smoothly
+ * (in step with the sheet sliding up) so answer buttons glide out of the way
+ * instead of jumping.
+ */
+export function SheetSpacer({ open, height = 260 }: { open: boolean; height?: number }) {
+  const h = useSharedValue(open ? height : 0);
+  useEffect(() => {
+    h.set(withTiming(open ? height : 0, { duration: open ? 280 : 0, easing: Easing.out(Easing.cubic) }));
+  }, [open, height, h]);
+  const style = useAnimatedStyle(() => ({ height: h.get() }));
+  return <Animated.View style={style} />;
+}

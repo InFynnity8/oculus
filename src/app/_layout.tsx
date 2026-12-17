@@ -7,15 +7,24 @@ import { Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { preloadRange } from '@/audio';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useIsDark, useTheme } from '@/hooks/use-theme';
+import { syncReminder } from '@/notifications/reminders';
+import { getProgress, todayXp, useProgress } from '@/store/progress';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const scheme = useColorScheme();
-  const dark = scheme === 'dark';
-  const c = Colors[dark ? 'dark' : 'light'];
+  const c = useTheme();
+  const dark = useIsDark();
+  // Rebuild the reminder schedule whenever what it depends on changes
+  // (today's XP decides whether today's reminder is still needed).
+  const reminderKey = useProgress(
+    (s) => `${s.onboarded}|${s.settings.reminder}|${s.settings.reminderHour}:${s.settings.reminderMinute}|${s.settings.dailyGoal}|${todayXp(s)}|${s.streak}`,
+  );
+  useEffect(() => {
+    syncReminder(getProgress()).catch(() => {});
+  }, [reminderKey]);
+
   const [loaded, error] = useFonts({ Bravura: require('@/assets/fonts/Bravura.otf') });
 
   useEffect(() => {

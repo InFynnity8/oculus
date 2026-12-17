@@ -6,9 +6,10 @@ import { formatDuration } from '@/components/results-view';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Card, IconBadge, ProgressBar, SectionHeader, SegmentedControl } from '@/components/ui/primitives';
 import { AppText } from '@/components/ui/text';
-import { BottomTabInset, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
+import { Accents, type AccentName, BottomTabInset, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { lessonCount } from '@/curriculum/course';
-import { useTheme } from '@/hooks/use-theme';
+import { useIsDark, useTheme } from '@/hooks/use-theme';
+import { requestReminderPermission } from '@/notifications/reminders';
 import {
   ACHIEVEMENTS,
   dayKey,
@@ -123,6 +124,30 @@ export default function ProfileScreen() {
               />
             </View>
           </SettingRow>
+          <SettingRow label="Accent colour">
+            <AccentPicker value={settings.accent} onChange={(accent) => updateSettings({ accent })} />
+          </SettingRow>
+          {Platform.OS !== 'web' && (
+            <>
+              <ToggleRow
+                label="Daily reminder"
+                value={settings.reminder}
+                onChange={async (on) => {
+                  if (!on) return updateSettings({ reminder: false });
+                  const ok = await requestReminderPermission();
+                  if (ok) updateSettings({ reminder: true });
+                  else
+                    Alert.alert('Notifications are off', 'Allow notifications for Oculus in your phone’s settings to get practice reminders.');
+                }}
+              />
+              {settings.reminder && (
+                <View style={[styles.row, styles.stackRow, { borderBottomColor: t.border }]}>
+                  <AppText variant="bodyStrong">Remind me at</AppText>
+                  <ReminderTimes hour={settings.reminderHour} onChange={(reminderHour) => updateSettings({ reminderHour, reminderMinute: 0 })} />
+                </View>
+              )}
+            </>
+          )}
           <ToggleRow label="Sound" value={settings.sound} onChange={(sound) => updateSettings({ sound })} />
           {Platform.OS !== 'web' && <ToggleRow label="Haptics" value={settings.haptics} onChange={(haptics) => updateSettings({ haptics })} />}
           <ToggleRow label="Keyboard note labels" value={settings.keyboardLabels} onChange={(keyboardLabels) => updateSettings({ keyboardLabels })} />
@@ -260,7 +285,7 @@ function MasteryMap({ clef, low, high }: { clef: 'treble' | 'bass'; low: string;
         {notes.map((pt) => {
           const st = stats[`${clef}:${pitchKey(pt)}`];
           const acc = st ? st.correct / st.seen : null;
-          // single-hue sequential ramp: opacity of the brand violet by accuracy
+          // single-hue sequential ramp: opacity of the accent colour by accuracy
           const alpha = acc === null ? 0 : 0.18 + acc * 0.82;
           return (
             <View
@@ -275,6 +300,59 @@ function MasteryMap({ clef, low, high }: { clef: 'treble' | 'bass'; low: string;
         })}
       </View>
     </Card>
+  );
+}
+
+function AccentPicker({ value, onChange }: { value: AccentName; onChange: (a: AccentName) => void }) {
+  const t = useTheme();
+  const dark = useIsDark();
+  return (
+    <View style={styles.swatches}>
+      {(Object.keys(Accents) as AccentName[]).map((name) => {
+        const color = Accents[name][dark ? 'dark' : 'light'].primary;
+        const selected = name === value;
+        return (
+          <Pressable
+            key={name}
+            testID={`accent-${name}`}
+            accessibilityRole="radio"
+            accessibilityState={{ selected }}
+            accessibilityLabel={Accents[name].label}
+            onPress={() => onChange(name)}
+            hitSlop={4}
+            style={[styles.swatchRing, { borderColor: selected ? color : 'transparent' }]}>
+            <View style={[styles.swatch, { backgroundColor: color }]}>{selected && <Icon name="check" size={14} color={t.onPrimary} />}</View>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+const REMINDER_HOURS = [8, 12, 17, 19, 21];
+
+function ReminderTimes({ hour, onChange }: { hour: number; onChange: (h: number) => void }) {
+  const t = useTheme();
+  return (
+    <View style={styles.times}>
+      {REMINDER_HOURS.map((h) => {
+        const on = h === hour;
+        return (
+          <Pressable
+            key={h}
+            testID={`reminder-${h}`}
+            onPress={() => onChange(h)}
+            style={[styles.time, { backgroundColor: on ? t.primary : t.surfaceAlt }]}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: on }}>
+            <AppText variant="caption" style={{ color: on ? t.onPrimary : t.textSecondary, fontWeight: '700' }}>
+              {h % 12 === 0 ? 12 : h % 12}
+              {h < 12 ? 'am' : 'pm'}
+            </AppText>
+          </Pressable>
+        );
+      })}
+    </View>
   );
 }
 
@@ -300,6 +378,12 @@ function ToggleRow({ label, value, onChange }: { label: string; value: boolean; 
 }
 
 const styles = StyleSheet.create({
+  swatches: { flexDirection: 'row', gap: 6 },
+  swatchRing: { padding: 2, borderRadius: 18, borderWidth: 2 },
+  swatch: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  stackRow: { flexDirection: 'column', alignItems: 'stretch', gap: Spacing.two },
+  times: { flexDirection: 'row', gap: 6 },
+  time: { flex: 1, alignItems: 'center', paddingHorizontal: 4, paddingVertical: 6, borderRadius: Radius.pill },
   scroll: { padding: Spacing.five, gap: Spacing.four, paddingBottom: BottomTabInset + 60, maxWidth: MaxContentWidth, width: '100%', alignSelf: 'center' },
   rankCard: { flexDirection: 'row', gap: Spacing.four, alignItems: 'center' },
   avatar: { width: 76, height: 76, borderRadius: 38, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },

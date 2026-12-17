@@ -22,7 +22,7 @@ export const COURSE: Unit[] = [
     grade: 'Prep',
     title: 'The Staff & Treble Clef',
     description: 'Where music lives on the page, and your first notes.',
-    color: '#5B3DF5',
+    color: '#0E8A5C',
     icon: 'eye',
     badge: 'unit-1',
     lessons: [

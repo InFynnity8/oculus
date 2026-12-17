@@ -10,8 +10,8 @@ export type KeyMark = 'correct' | 'wrong' | 'hint' | 'active';
 const MARK_COLORS: Record<KeyMark, { white: string; black: string }> = {
   correct: { white: '#8BE3B5', black: '#159E63' },
   wrong: { white: '#FFB0B8', black: '#E0384B' },
-  hint: { white: '#D9D0FF', black: '#5B3DF5' },
-  active: { white: '#E7E1FF', black: '#4A2FD9' },
+  hint: { white: '#CFE0FA', black: '#1F6FD1' },
+  active: { white: '#E1ECFB', black: '#1A5DB3' },
 };
 
 export interface PianoKeyboardProps {
@@ -150,5 +150,5 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   label: { fontSize: 11, fontWeight: '600', color: '#8A879A' },
-  labelC: { color: '#5B3DF5', fontWeight: '800' },
+  labelC: { color: '#1F6FD1', fontWeight: '800' },
 });

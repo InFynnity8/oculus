@@ -7,6 +7,7 @@ import { useSyncExternalStore } from 'react';
 import { Appearance, Platform } from 'react-native';
 
 import { setSoundEnabled } from '@/audio';
+import type { AccentName } from '@/constants/theme';
 import type { NamingSystem } from '@/theory/pitch';
 import type { ScoreNote, TimeSignature } from '@/theory/rhythm';
 
@@ -56,6 +57,11 @@ export interface Settings {
   dailyGoal: number;
   britishTerms: boolean;
   theme: ThemePreference;
+  accent: AccentName;
+  /** Daily practice reminder (local notification). */
+  reminder: boolean;
+  reminderHour: number;
+  reminderMinute: number;
 }
 
 export type ThemePreference = 'system' | 'light' | 'dark';
@@ -99,6 +105,10 @@ const DEFAULT_STATE: ProgressState = {
     dailyGoal: 30,
     britishTerms: false,
     theme: 'system',
+    accent: 'emerald',
+    reminder: false,
+    reminderHour: 19,
+    reminderMinute: 0,
   },
 };
 

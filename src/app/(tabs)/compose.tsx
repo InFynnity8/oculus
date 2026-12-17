@@ -11,7 +11,7 @@ import { Icon } from '@/components/ui/icon';
 import { Button, Card, SegmentedControl } from '@/components/ui/primitives';
 import { AppText } from '@/components/ui/text';
 import { PaperCard, usePlayback } from '@/components/visual';
-import { BottomTabInset, MaxContentWidth, MusicFont, Radius, Spacing } from '@/constants/theme';
+import { BottomTabInset, MaxContentWidth, MusicFont, Paper, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { G } from '@/notation/glyphs';
 import { MultiScore } from '@/notation/MultiScore';
@@ -242,7 +242,7 @@ export default function ComposeScreen() {
 function IconButton({ icon, label, onPress, disabled }: { icon: 'undo' | 'play' | 'stop'; label: string; onPress: () => void; disabled?: boolean }) {
   return (
     <Pressable onPress={onPress} disabled={disabled} accessibilityLabel={label} style={[styles.iconBtn, disabled && { opacity: 0.4 }]} hitSlop={6}>
-      <Icon name={icon} size={16} color="#5B3DF5" />
+      <Icon name={icon} size={16} color={Paper.active} />
     </Pressable>
   );
 }

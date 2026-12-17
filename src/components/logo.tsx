@@ -8,9 +8,9 @@ export function LogoMark({ size = 96, background = true }: { size?: number; back
     <Svg width={size} height={size} viewBox="0 0 1024 1024">
       <Defs>
         <LinearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1">
-          <Stop offset="0" stopColor="#3A22B8" />
-          <Stop offset="0.55" stopColor="#5B3DF5" />
-          <Stop offset="1" stopColor="#8B6CFF" />
+          <Stop offset="0" stopColor="#064E3B" />
+          <Stop offset="0.55" stopColor="#0E8A5C" />
+          <Stop offset="1" stopColor="#2BB37E" />
         </LinearGradient>
         <RadialGradient id="lg-iris" cx="0.5" cy="0.42" r="0.62">
           <Stop offset="0" stopColor="#FFD877" />
@@ -25,15 +25,15 @@ export function LogoMark({ size = 96, background = true }: { size?: number; back
         <Path d={EYE} fill="#FFFDF7" />
         <G clipPath="url(#lg-eye)">
           {[392, 452, 512, 572, 632].map((y) => (
-            <Line key={y} x1="120" y1={y} x2="904" y2={y} stroke="#CBC4EC" strokeWidth="10" />
+            <Line key={y} x1="120" y1={y} x2="904" y2={y} stroke="#BFDCCD" strokeWidth="10" />
           ))}
         </G>
         <Circle cx="512" cy="512" r="152" fill="url(#lg-iris)" />
-        <Ellipse cx="492" cy="536" rx="86" ry="60" transform="rotate(-24 492 536)" fill="#14162B" />
-        <Rect x="558" y="236" width="26" height="290" rx="13" fill="#14162B" />
-        <Path d="M584 236 C 646 260, 700 306, 680 382 C 670 334, 632 310, 584 304 Z" fill="#14162B" />
+        <Ellipse cx="492" cy="536" rx="86" ry="60" transform="rotate(-24 492 536)" fill="#10201A" />
+        <Rect x="558" y="236" width="26" height="290" rx="13" fill="#10201A" />
+        <Path d="M584 236 C 646 260, 700 306, 680 382 C 670 334, 632 310, 584 304 Z" fill="#10201A" />
         <Circle cx="460" cy="514" r="17" fill="#FFFDF7" opacity={0.92} />
-        <Path d={EYE} fill="none" stroke="#14162B" strokeWidth="22" strokeLinejoin="round" />
+        <Path d={EYE} fill="none" stroke="#10201A" strokeWidth="22" strokeLinejoin="round" />
       </G>
     </Svg>
   );

@@ -135,10 +135,24 @@ test.describe('Oculus', () => {
     await expect(root).toBeVisible();
     const bg = () => root.evaluate((el) => getComputedStyle(el).backgroundColor);
     await tid(page, 'theme-dark').click();
-    await expect.poll(bg).toBe('rgb(11, 13, 23)');
+    await expect.poll(bg).toBe('rgb(13, 17, 16)');
     await page.reload();
-    await expect.poll(bg).toBe('rgb(11, 13, 23)');
+    await expect.poll(bg).toBe('rgb(13, 17, 16)');
     await tid(page, 'theme-light').click();
-    await expect.poll(bg).toBe('rgb(246, 244, 239)');
+    await expect.poll(bg).toBe('rgb(245, 244, 239)');
+  });
+
+  test('accent colour can be changed and persists', async ({ page }) => {
+    await onboard(page);
+    // the XP chip is tinted with the accent colour
+    const accent = () => tid(page, 'xp-chip').evaluate((el) => getComputedStyle(el).backgroundColor);
+    const emerald = await accent();
+    await page.goto('/profile');
+    await tid(page, 'accent-ocean').click();
+    await page.goto('/');
+    await expect.poll(accent).not.toBe(emerald);
+    const ocean = await accent();
+    await page.reload();
+    await expect.poll(accent).toBe(ocean);
   });
 });

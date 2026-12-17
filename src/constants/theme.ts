@@ -7,19 +7,20 @@ import { Platform } from 'react-native';
  *
  * The palette is built around "ink & ivory": score paper is always ivory with
  * black engraving (like a real printed edition), while the chrome around it
- * adapts to light/dark mode. Violet is the brand/action color, gold is reward.
+ * adapts to light/dark mode. The accent (emerald by default) is the action
+ * colour and can be changed in Settings; gold is reward.
  */
 export const Colors = {
   light: {
-    background: '#F6F4EF',
+    background: '#F5F4EF',
     surface: '#FFFFFF',
-    surfaceAlt: '#EEEBE3',
-    border: '#E2DED3',
-    text: '#14162B',
-    textSecondary: '#5E6378',
-    textTertiary: '#8D91A3',
-    primary: '#5B3DF5',
-    primarySoft: '#ECE8FF',
+    surfaceAlt: '#ECEBE4',
+    border: '#E0DED5',
+    text: '#151A18',
+    textSecondary: '#5B635F',
+    textTertiary: '#8C938F',
+    primary: '#0E8A5C',
+    primarySoft: '#DCF2E8',
     onPrimary: '#FFFFFF',
     gold: '#C98A0B',
     goldSoft: '#FDF1D6',
@@ -31,18 +32,18 @@ export const Colors = {
     infoSoft: '#DDEEFD',
     flame: '#F2711C',
     tabBar: '#FFFFFF',
-    shadow: 'rgba(20, 22, 43, 0.08)',
+    shadow: 'rgba(21, 26, 24, 0.08)',
   },
   dark: {
-    background: '#0B0D17',
-    surface: '#151826',
-    surfaceAlt: '#1E2235',
-    border: '#272B40',
-    text: '#F4F1EA',
-    textSecondary: '#A3A8BC',
-    textTertiary: '#6E7389',
-    primary: '#8B6CFF',
-    primarySoft: '#251E4A',
+    background: '#0D1110',
+    surface: '#161B1A',
+    surfaceAlt: '#1F2624',
+    border: '#29312F',
+    text: '#F2F1EC',
+    textSecondary: '#A2AAA6',
+    textTertiary: '#6D7672',
+    primary: '#1DB07A',
+    primarySoft: '#0F2E23',
     onPrimary: '#FFFFFF',
     gold: '#F5B841',
     goldSoft: '#3A2C10',
@@ -53,10 +54,20 @@ export const Colors = {
     info: '#4FB3FF',
     infoSoft: '#0F2A42',
     flame: '#FF8A3D',
-    tabBar: '#11131F',
+    tabBar: '#121716',
     shadow: 'rgba(0, 0, 0, 0.4)',
   },
 } as const;
+
+/** Selectable accent colours. Emerald is the default brand colour. */
+export type AccentName = 'emerald' | 'ocean' | 'violet' | 'rose';
+
+export const Accents: Record<AccentName, { label: string; light: { primary: string; primarySoft: string }; dark: { primary: string; primarySoft: string } }> = {
+  emerald: { label: 'Emerald', light: { primary: '#0E8A5C', primarySoft: '#DCF2E8' }, dark: { primary: '#1DB07A', primarySoft: '#0F2E23' } },
+  ocean: { label: 'Ocean', light: { primary: '#1565C0', primarySoft: '#DEEBFA' }, dark: { primary: '#3D8BFD', primarySoft: '#0F2542' } },
+  violet: { label: 'Violet', light: { primary: '#5B3DF5', primarySoft: '#ECE8FF' }, dark: { primary: '#8B6CFF', primarySoft: '#251E4A' } },
+  rose: { label: 'Rose', light: { primary: '#C2416B', primarySoft: '#FBE4EC' }, dark: { primary: '#F0628F', primarySoft: '#3A1424' } },
+};
 
 export type ThemeColors = { [K in keyof typeof Colors.light]: string };
 export type ThemeColor = keyof ThemeColors;
@@ -67,7 +78,7 @@ export const Paper = {
   ink: '#16161D',
   staff: '#3A3A44',
   faint: '#B9B5A8',
-  active: '#5B3DF5',
+  active: '#1F6FD1',
   correct: '#159E63',
   wrong: '#E0384B',
   ghost: '#9A97A8',

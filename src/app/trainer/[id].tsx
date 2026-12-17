@@ -26,7 +26,7 @@ const WORKOUT: TrainerDef = {
   title: 'Daily Workout',
   subtitle: 'A personalised mix built from your weakest notes and skills',
   icon: 'target',
-  color: '#5B3DF5',
+  color: '#0E8A5C',
   modes: ['set'],
   setSize: 12,
   options: [],
