@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: Radius.pill,
-    backgroundColor: '#EFEBFF',
+    backgroundColor: '#E4EEFB',
   },
   playLabel: { color: Paper.active, fontWeight: '700', fontSize: 13 },
   glyphBox: { height: 130, alignItems: 'center', justifyContent: 'center' },

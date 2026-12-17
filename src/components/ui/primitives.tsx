@@ -2,7 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { type ReactNode, useEffect } from 'react';
 import { ActivityIndicator, Pressable, type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
-import Svg, { Circle } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -182,12 +182,29 @@ export function Chip({ icon, label, color, bg, testID }: { icon?: IconName; labe
   );
 }
 
+const STAR_PATH = 'M12 2.6l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.06l-5.66 2.98 1.08-6.31L2.84 9.26l6.33-.92L12 2.6z';
+
+/** A five-point star drawn as SVG so it renders filled on every platform. */
+export function StarIcon({ filled, size = 14, color, emptyColor }: { filled: boolean; size?: number; color: string; emptyColor: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path
+        d={STAR_PATH}
+        fill={filled ? color : 'none'}
+        stroke={filled ? color : emptyColor}
+        strokeWidth={filled ? 1 : 1.8}
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
 export function Stars({ count, size = 14, gap = 2 }: { count: number; size?: number; gap?: number }) {
   const t = useTheme();
   return (
-    <View style={{ flexDirection: 'row', gap }}>
+    <View style={{ flexDirection: 'row', gap }} accessibilityLabel={`${count} of 3 stars`}>
       {[0, 1, 2].map((i) => (
-        <Icon key={i} name={i < count ? 'star' : 'starEmpty'} size={size} color={i < count ? t.gold : t.textTertiary} />
+        <StarIcon key={i} filled={i < count} size={size} color={t.gold} emptyColor={t.textTertiary} />
       ))}
     </View>
   );
@@ -219,8 +236,8 @@ export function SegmentedControl<T extends string | number>({
               haptic.tap();
               onChange(o.value);
             }}
-            style={[styles.segmentItem, active && { backgroundColor: t.surface, ...styles.segmentActive }]}>
-            <AppText variant="caption" color={active ? 'text' : 'textSecondary'} style={{ fontWeight: active ? '700' : '600' }}>
+            style={[styles.segmentItem, active && { backgroundColor: t.primarySoft, borderColor: t.primary, ...styles.segmentActive }]}>
+            <AppText variant="caption" color={active ? 'primary' : 'textSecondary'} style={{ fontWeight: active ? '800' : '600' }}>
               {o.label}
             </AppText>
           </Pressable>
@@ -287,7 +304,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   segment: { flexDirection: 'row', borderRadius: Radius.md, padding: 3, gap: 3 },
-  segmentItem: { flex: 1, paddingVertical: 8, borderRadius: Radius.sm + 1, alignItems: 'center' },
+  segmentItem: { flex: 1, paddingVertical: 8, borderRadius: Radius.sm + 1, alignItems: 'center', borderWidth: StyleSheet.hairlineWidth, borderColor: 'transparent' },
   segmentActive: {
     shadowColor: '#000',
     shadowOpacity: 0.08,

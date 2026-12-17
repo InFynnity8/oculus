@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AchievementToast } from '@/components/session-chrome';
 import { Icon, type IconName } from '@/components/ui/icon';
-import { Button } from '@/components/ui/primitives';
+import { Button, StarIcon } from '@/components/ui/primitives';
 import { AppText } from '@/components/ui/text';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -47,7 +47,7 @@ export function ResultsView({
           <View style={styles.stars}>
             {[0, 1, 2].map((i) => (
               <Animated.View key={i} entering={ZoomIn.delay(200 + i * 220).springify()} style={{ marginTop: i === 1 ? 0 : 22 }}>
-                <Icon name={i < stars ? 'star' : 'starEmpty'} size={i === 1 ? 72 : 56} color={i < stars ? t.gold : t.border} />
+                <StarIcon filled={i < stars} size={i === 1 ? 72 : 56} color={t.gold} emptyColor={t.border} />
               </Animated.View>
             ))}
           </View>

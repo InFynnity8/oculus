@@ -8,13 +8,14 @@ import { Button, Card, Chip, GradientCard, IconBadge, SectionHeader } from '@/co
 import { AppText } from '@/components/ui/text';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { REPERTOIRE } from '@/curriculum/repertoire';
-import { useTheme } from '@/hooks/use-theme';
+import { useAccentGradient, useTheme } from '@/hooks/use-theme';
 import { useProgress } from '@/store/progress';
 import { keyName } from '@/theory/harmony';
 import { TRAINERS } from '@/trainers/trainers';
 
 export default function PracticeScreen() {
   const t = useTheme();
+  const gradient = useAccentGradient();
   const trainers = useProgress((s) => s.trainers);
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.background }} edges={['top']}>
@@ -25,7 +26,7 @@ export default function PracticeScreen() {
         </AppText>
 
         <Animated.View entering={FadeInDown.duration(400)}>
-          <GradientCard colors={['#3A22B8', '#7A4DE0']}>
+          <GradientCard colors={[gradient[0], gradient[1]]}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.three, marginBottom: Spacing.three }}>
               <Icon name="target" color="#FFD877" size={26} />
               <AppText variant="overline" tint="#FFD877">

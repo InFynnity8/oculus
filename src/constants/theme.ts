@@ -62,11 +62,14 @@ export const Colors = {
 /** Selectable accent colours. Emerald is the default brand colour. */
 export type AccentName = 'emerald' | 'ocean' | 'violet' | 'rose';
 
-export const Accents: Record<AccentName, { label: string; light: { primary: string; primarySoft: string }; dark: { primary: string; primarySoft: string } }> = {
-  emerald: { label: 'Emerald', light: { primary: '#0E8A5C', primarySoft: '#DCF2E8' }, dark: { primary: '#1DB07A', primarySoft: '#0F2E23' } },
-  ocean: { label: 'Ocean', light: { primary: '#1565C0', primarySoft: '#DEEBFA' }, dark: { primary: '#3D8BFD', primarySoft: '#0F2542' } },
-  violet: { label: 'Violet', light: { primary: '#5B3DF5', primarySoft: '#ECE8FF' }, dark: { primary: '#8B6CFF', primarySoft: '#251E4A' } },
-  rose: { label: 'Rose', light: { primary: '#C2416B', primarySoft: '#FBE4EC' }, dark: { primary: '#F0628F', primarySoft: '#3A1424' } },
+export const Accents: Record<
+  AccentName,
+  { label: string; gradient: readonly [string, string]; light: { primary: string; primarySoft: string }; dark: { primary: string; primarySoft: string } }
+> = {
+  emerald: { label: 'Emerald', gradient: ['#064E3B', '#0E8A5C'], light: { primary: '#0E8A5C', primarySoft: '#DCF2E8' }, dark: { primary: '#1DB07A', primarySoft: '#0F2E23' } },
+  ocean: { label: 'Ocean', gradient: ['#0B3D91', '#1E6FD9'], light: { primary: '#1565C0', primarySoft: '#DEEBFA' }, dark: { primary: '#3D8BFD', primarySoft: '#0F2542' } },
+  violet: { label: 'Violet', gradient: ['#3A22B8', '#7A4DE0'], light: { primary: '#5B3DF5', primarySoft: '#ECE8FF' }, dark: { primary: '#8B6CFF', primarySoft: '#251E4A' } },
+  rose: { label: 'Rose', gradient: ['#7A1F43', '#C2416B'], light: { primary: '#C2416B', primarySoft: '#FBE4EC' }, dark: { primary: '#F0628F', primarySoft: '#3A1424' } },
 };
 
 export type ThemeColors = { [K in keyof typeof Colors.light]: string };

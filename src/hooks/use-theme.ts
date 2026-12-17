@@ -13,3 +13,9 @@ export function useTheme(): ThemeColors {
 export function useIsDark(): boolean {
   return useColorScheme() === 'dark';
 }
+
+/** The accent's deep gradient, for hero cards. */
+export function useAccentGradient(): readonly [string, string] {
+  const accent = useProgress((s) => s.settings.accent);
+  return (Accents[accent] ?? Accents.emerald).gradient;
+}
