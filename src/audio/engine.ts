@@ -11,7 +11,9 @@ import { File, Paths } from 'expo-file-system';
 import { encodeWav, renderClick, renderPiano } from './synth';
 
 const VERSION = 'v1';
-const players = new Map<string, AudioPlayer>();
+
+type Entry = { player: AudioPlayer; file: File; failed: boolean };
+const players = new Map<string, Entry>();
 let modeSet = false;
 
 function ensureMode() {
@@ -20,22 +22,41 @@ function ensureMode() {
   setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'mixWithOthers' }).catch(() => {});
 }
 
-function fileFor(key: string, render: () => Float32Array): string {
-  const file = new File(Paths.cache, `oculus-${VERSION}-${key}.wav`);
+/**
+ * Rendered tones live in the document directory: Android clears the cache
+ * directory under storage pressure, which used to leave some notes silent.
+ */
+function ensureFile(key: string, render: () => Float32Array): File {
+  const file = new File(Paths.document, `oculus-${VERSION}-${key}.wav`);
   if (!file.exists) {
     file.create({ overwrite: true });
     file.writeSync(encodeWav(render()));
   }
-  return file.uri;
+  return file;
 }
 
+function createEntry(key: string, render: () => Float32Array): Entry {
+  const file = ensureFile(key, render);
+  const player = createAudioPlayer({ uri: file.uri });
+  const entry: Entry = { player, file, failed: false };
+  player.addListener('playbackStatusUpdate', (status) => {
+    if ((status as { error?: string | null }).error) entry.failed = true;
+  });
+  players.set(key, entry);
+  return entry;
+}
+
+/** A ready player for `key`, rebuilt if its file vanished or it hit an error. */
 function playerFor(key: string, render: () => Float32Array): AudioPlayer {
-  let player = players.get(key);
-  if (!player) {
-    player = createAudioPlayer({ uri: fileFor(key, render) });
-    players.set(key, player);
+  const entry = players.get(key);
+  if (entry && !entry.failed && entry.file.exists) return entry.player;
+  if (entry) {
+    try {
+      entry.player.remove();
+    } catch {}
+    players.delete(key);
   }
-  return player;
+  return createEntry(key, render).player;
 }
 
 function trigger(player: AudioPlayer, volume: number) {
@@ -64,5 +85,5 @@ export function enginePreload(midiNumbers: number[]) {
 }
 
 export function engineStopAll() {
-  players.forEach((pl) => pl.pause());
+  players.forEach((e) => e.player.pause());
 }

@@ -66,7 +66,11 @@ export default function ComposeScreen() {
   const mb = measureBeats(doc.time);
   const used = doc.notes.reduce((s, n) => s + noteBeats(n), 0);
   const left = mb - (used % mb || 0);
-  const value = DURATION_BEATS[dur] * (dotted ? 1.5 : 1);
+  // Durations (or a dot) that can never fit one bar of this time signature are unavailable.
+  const fitsBar = (beats: number) => beats <= mb + 1e-6;
+  const canDot = fitsBar(DURATION_BEATS[dur] * 1.5);
+  const isDotted = dotted && canDot;
+  const value = DURATION_BEATS[dur] * (isDotted ? 1.5 : 1);
 
   const flash = (m: string) => {
     setMessage(m);
@@ -79,7 +83,7 @@ export default function ComposeScreen() {
       flash(`Only ${left} beat${left === 1 ? '' : 's'} left in this bar — choose a shorter value.`);
       return;
     }
-    setDoc({ ...doc, notes: [...doc.notes, { pitches: pitch ? [pitch] : [], duration: dur, dots: dotted ? 1 : 0 }] });
+    setDoc({ ...doc, notes: [...doc.notes, { pitches: pitch ? [pitch] : [], duration: dur, dots: isDotted ? 1 : 0 }] });
   };
 
   const measures = splitMeasures(doc.notes, doc.time);
@@ -130,7 +134,10 @@ export default function ComposeScreen() {
             <SegmentedControl
               options={[{ value: '44', label: '4/4' }, { value: '34', label: '3/4' }]}
               value={`${doc.time.beats}${doc.time.unit}`}
-              onChange={(v) => setDoc({ ...doc, time: TIMES[v], notes: [] })}
+              onChange={(v) => {
+                setDoc({ ...doc, time: TIMES[v], notes: [] });
+                if (DURATION_BEATS[dur] > measureBeats(TIMES[v]) + 1e-6) setDur('h');
+              }}
             />
           </View>
         </View>
@@ -171,9 +178,15 @@ export default function ComposeScreen() {
             <Pressable
               key={d}
               onPress={() => (haptic.tap(), setDur(d))}
+              disabled={!fitsBar(DURATION_BEATS[d])}
               accessibilityLabel={`Duration ${d}`}
+              accessibilityState={{ selected: dur === d, disabled: !fitsBar(DURATION_BEATS[d]) }}
               testID={`dur-${d}`}
-              style={[styles.durBtn, { backgroundColor: dur === d ? t.primary : t.surface, borderColor: dur === d ? t.primary : t.border }]}>
+              style={[
+                styles.durBtn,
+                { backgroundColor: dur === d ? t.primary : t.surface, borderColor: dur === d ? t.primary : t.border },
+                !fitsBar(DURATION_BEATS[d]) && { opacity: 0.35 },
+              ]}>
               <Svg width={36} height={44}>
                 <SvgText x={10} y={34} fontFamily={MusicFont} fontSize={30} fill={dur === d ? '#fff' : t.text}>
                   {G.notes[d]}
@@ -183,9 +196,11 @@ export default function ComposeScreen() {
           ))}
           <Pressable
             onPress={() => setDotted(!dotted)}
+            disabled={!canDot}
             accessibilityLabel="Dotted"
-            style={[styles.durBtn, { backgroundColor: dotted ? t.primary : t.surface, borderColor: dotted ? t.primary : t.border }]}>
-            <AppText variant="heading" tint={dotted ? '#fff' : t.text}>
+            accessibilityState={{ selected: isDotted, disabled: !canDot }}
+            style={[styles.durBtn, { backgroundColor: isDotted ? t.primary : t.surface, borderColor: isDotted ? t.primary : t.border }, !canDot && { opacity: 0.35 }]}>
+            <AppText variant="heading" tint={isDotted ? '#fff' : t.text}>
               ·
             </AppText>
           </Pressable>
@@ -253,7 +268,7 @@ const styles = StyleSheet.create({
   paperFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 },
   iconBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: '#E4EEFB', alignItems: 'center', justifyContent: 'center' },
   palette: { flexDirection: 'row', gap: Spacing.two, justifyContent: 'center' },
-  durBtn: { width: 50, height: 54, borderRadius: Radius.md, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  durBtn: { flex: 1, maxWidth: 76, height: 54, borderRadius: Radius.md, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   toast: { padding: Spacing.three, borderRadius: Radius.md, alignItems: 'center' },
   libItem: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
 });

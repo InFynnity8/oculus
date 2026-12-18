@@ -13,7 +13,7 @@ import { AppText } from './text';
 
 // ---------------------------------------------------------------- Button
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger' | 'gold';
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger' | 'gold' | 'onColor';
 
 export function Button({
   label,
@@ -46,6 +46,8 @@ export function Button({
     success: { bg: t.success, fg: '#FFFFFF' },
     danger: { bg: t.danger, fg: '#FFFFFF' },
     gold: { bg: t.gold, fg: '#1B1405' },
+    /** White button for use on coloured hero cards, in either theme. */
+    onColor: { bg: '#FFFFFF', fg: '#10201A' },
   };
   const c = palette[variant];
   return (

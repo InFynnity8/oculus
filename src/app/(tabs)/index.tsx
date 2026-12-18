@@ -85,7 +85,7 @@ export default function LearnScreen() {
             <AppText variant="body" tint="rgba(255,255,255,0.85)" style={{ marginTop: 2, marginBottom: Spacing.five }}>
               {next.summary}
             </AppText>
-            <Button label={lessons[next.id] ? 'Practise again' : 'Start lesson'} icon="play" variant="secondary" onPress={() => router.push(`/lesson/${next.id}`)} testID="continue-lesson" />
+            <Button label={lessons[next.id] ? 'Practise again' : 'Start lesson'} icon="play" variant="onColor" onPress={() => router.push(`/lesson/${next.id}`)} testID="continue-lesson" />
           </GradientCard>
         </Animated.View>
 

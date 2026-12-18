@@ -423,7 +423,8 @@ const styles = StyleSheet.create({
   inputArea: { marginTop: 'auto', paddingTop: Spacing.two },
   ear: { borderRadius: Radius.xl, alignItems: 'center', justifyContent: 'center', paddingVertical: Spacing.eight, gap: Spacing.four },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  choicesList: { flexDirection: 'column' },
+  // Android does not stretch children of a wrapping column, so lists must not wrap.
+  choicesList: { flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'stretch' },
   choicesRow: { flexWrap: 'nowrap', justifyContent: 'center', gap: 6 },
   choice: {
     borderWidth: 2,
