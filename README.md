@@ -1,11 +1,21 @@
-<p align="center">
-  <img src="assets/brand/logo.png" width="128" height="128" alt="Oculus logo" />
-</p>
+<div align="center">
 
-<h1 align="center">Oculus</h1>
+<img src="assets/brand/logo.png" width="120" alt="Oculus app icon" />
 
-<p align="center"><strong>Learn to read music, from your first note to Mozart.</strong><br/>
-A conservatory-style sheet-music course for iOS, Android and the web, built with Expo.</p>
+# Oculus — Sheet Music Academy
+
+**Learn to read music, from your first note to Mozart.**
+
+A gamified, conservatory-style course in reading sheet music. It covers the staff and clefs, rhythm and metre, key signatures, intervals, chords, ear training, sight-reading of real repertoire, and writing your own melodies.
+
+![Expo SDK 58](https://img.shields.io/badge/Expo_SDK-58-064E3B?logo=expo&logoColor=white)
+![React Native 0.88](https://img.shields.io/badge/React_Native-0.88-064E3B?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-064E3B?logo=typescript&logoColor=white)
+![Platforms](https://img.shields.io/badge/platforms-Android_·_iOS_·_Web-0E8A5C)
+
+[![Download for Android](https://img.shields.io/github/v/release/InFynnity8/oculus?label=Download%20APK&logo=android&logoColor=white&color=0E8A5C&style=for-the-badge)](https://github.com/InFynnity8/oculus/releases/latest)
+
+</div>
 
 ---
 
