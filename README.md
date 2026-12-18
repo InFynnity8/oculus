@@ -12,6 +12,7 @@ A gamified, conservatory-style course in reading sheet music. It covers the staf
 ![React Native 0.88](https://img.shields.io/badge/React_Native-0.88-064E3B?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-064E3B?logo=typescript&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-Android_·_iOS_·_Web-0E8A5C)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0E8A5C)](LICENSE)
 
 [![Download for Android](https://img.shields.io/github/v/release/InFynnity8/oculus?label=Download%20APK&logo=android&logoColor=white&color=0E8A5C&style=for-the-badge)](https://github.com/InFynnity8/oculus/releases/latest)
 
@@ -120,3 +121,7 @@ src/
 - Music font: [Bravura](https://github.com/steinbergmedia/bravura) by Steinberg Media Technologies, under the SIL Open Font License 1.1 (see `assets/fonts/Bravura-OFL.txt`).
 - Typefaces: [Fraunces](https://fonts.google.com/specimen/Fraunces) (titles) and [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) (interface), both under the SIL Open Font License 1.1, bundled via `@expo-google-fonts`.
 - All repertoire is in the public domain.
+
+## License
+
+Oculus is released under the [MIT License](LICENSE). The bundled fonts keep their own SIL Open Font License, as listed under Credits.

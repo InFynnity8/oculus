@@ -1,6 +1,7 @@
 {
   "name": "oculus",
   "version": "1.0.2",
+  "license": "MIT",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/fraunces": "^0.4.3",
